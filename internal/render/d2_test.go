@@ -318,12 +318,13 @@ func TestD2_DisallowedLinksFallBackToCode(t *testing.T) {
 
 func TestD2_RealD2Links(t *testing.T) {
 	cases := map[string]struct {
-		src     string
-		allowed bool
+		src         string
+		wantWarning string
 	}{
-		"https link and icon": {"a: {link: https://example.com; icon: https://icons.terrastruct.com/essentials/087-display.svg}\n", true},
-		"relative link":       {"a: {link: ./other.html}\n", true},
-		"javascript link":     {"a: {link: \"javascript:alert(1)\"}\n", false},
+		"https link and icon": {"a: {link: https://example.com; icon: https://icons.terrastruct.com/essentials/087-display.svg}\n", ""},
+		"relative link":       {"a: {link: ./other.html}\n", ""},
+		"javascript link":     {"a: {link: \"javascript:alert(1)\"}\n", "link uses an unsafe URL scheme"},
+		"data uri link":       {"a: {link: \"data:image/png;base64,iVBORw0KGgo=\"}\n", "only relative, http(s) and image data URLs are allowed"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -332,15 +333,17 @@ func TestD2_RealD2Links(t *testing.T) {
 
 			var stderr bytes.Buffer
 			r := render.NewMarkdownRendererWithD2(&stderr, d2render.Render)
-			_, assets, err := r.Plan([]string{"doc.md"}, rootFS(t, dir), "flash/1/testid")
+			sources, assets, err := r.Plan([]string{"doc.md"}, rootFS(t, dir), "flash/1/testid")
 			require.NoError(t, err)
 
-			if tc.allowed {
+			if tc.wantWarning == "" {
 				assert.Len(t, d2Assets(assets), 1)
 				assert.Empty(t, stderr.String())
 			} else {
 				assert.Empty(t, d2Assets(assets))
-				assert.Contains(t, stderr.String(), "only relative, http(s) and image data URLs are allowed")
+				assert.Contains(t, openSource(t, sources, "doc.html"), "<pre")
+				assert.Contains(t, stderr.String(), "warning: doc.md: d2 diagram 1: ")
+				assert.Contains(t, stderr.String(), tc.wantWarning)
 			}
 		})
 	}
