@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.22.2](https://github.com/jamestelfer/dollop/compare/v1.22.1...v1.22.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update dependency mermaid to v12.4.0 ([#145](https://github.com/jamestelfer/dollop/issues/145)) ([a4c1008](https://github.com/jamestelfer/dollop/commit/a4c1008a3c3157c4bc6a78accd04292a82164f0d))
+* **deps:** update github actions ([#144](https://github.com/jamestelfer/dollop/issues/144)) ([59eb206](https://github.com/jamestelfer/dollop/commit/59eb2069766c09107be0cde49192f11fea353d8a))
+* **deps:** update go dependencies ([#142](https://github.com/jamestelfer/dollop/issues/142)) ([f1dff63](https://github.com/jamestelfer/dollop/commit/f1dff63c7cda6e5fe24dd7a0cde1876293606f50))
+* **deps:** update jdx/mise-action action to v5.4.0 ([#148](https://github.com/jamestelfer/dollop/issues/148)) ([73fd2b7](https://github.com/jamestelfer/dollop/commit/73fd2b7520f5b119c5ce8d07a46b8cbc30a3eb8d))
+* **deps:** update mise packages ([#143](https://github.com/jamestelfer/dollop/issues/143)) ([3beef80](https://github.com/jamestelfer/dollop/commit/3beef80de425f45e24c9b877143a5eb6b7f17e2b))
+
 ## [1.22.1](https://github.com/jamestelfer/dollop/compare/v1.22.0...v1.22.1) (2026-11-12)
 
 
