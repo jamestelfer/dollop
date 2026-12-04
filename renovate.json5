@@ -5,9 +5,6 @@
     // fix reaches every consuming repo without a migration. Do not pin.
     "github>chinmina/.github//renovate/shared.json5",
   ],
-  // Repo-specific rules only. Order broad -> narrow: grouping rules first,
-  // narrowing overrides (pinDigests, enabled, allowedVersions, single-dependency
-  // exceptions) last. The ordering is intentional -- last match wins per-option.
   // mermaid.sha512 is filled in by .github/workflows/mermaid-integrity.yml once
   // provenance verifies; that workflow's commits must not mark the PR as edited.
   customManagers: [
@@ -21,5 +18,31 @@
     },
   ],
   gitIgnoredAuthors: ["157150467+octo-sts[bot]@users.noreply.github.com"],
-  packageRules: [],
+  // Repo-specific rules only. Order broad -> narrow: grouping rules first,
+  // narrowing overrides (pinDigests, enabled, allowedVersions, single-dependency
+  // exceptions) last. The ordering is intentional -- last match wins per-option.
+  packageRules: [
+    {
+      // chroma/v3, goldmark/v2, and goldmark-highlighting/v3 form a coupled
+      // major upgrade chain: goldmark-highlighting/v2 expects chroma/v2 types
+      // (breaking internal/render/markdown.go if chroma updates to v3 alone),
+      // while goldmark-highlighting/v3, goldmark-emoji/v2, and goldmark-meta/v2
+      // require goldmark/v2, and go.abhg.dev/goldmark/anchor still targets
+      // goldmark v1. Hold majors on the Dependency Dashboard until the full
+      // chain can be migrated together; minor/patch updates continue normally.
+      description: "Hold coupled chroma and goldmark major updates for manual approval via the Dependency Dashboard.",
+      matchManagers: ["gomod"],
+      matchUpdateTypes: ["major"],
+      matchPackageNames: [
+        "github.com/alecthomas/chroma/v2",
+        "github.com/yuin/goldmark",
+        "github.com/yuin/goldmark-emoji",
+        "github.com/yuin/goldmark-highlighting/v2",
+        "github.com/yuin/goldmark-meta",
+        "go.abhg.dev/goldmark/anchor",
+      ],
+      groupName: null,
+      dependencyDashboardApproval: true,
+    },
+  ],
 }
