@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.22.3](https://github.com/jamestelfer/dollop/compare/v1.22.2...v1.22.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency go to v1.27.5 ([#153](https://github.com/jamestelfer/dollop/issues/153)) ([956215d](https://github.com/jamestelfer/dollop/commit/956215d69cae50bf925e34b747e4e47891d206e1))
+* **deps:** update dependency goreleaser to v2.20.5 ([#154](https://github.com/jamestelfer/dollop/issues/154)) ([f05cd23](https://github.com/jamestelfer/dollop/commit/f05cd2368b3b4bd996e52e799e355d9af1533a12))
+* **deps:** update dependency mermaid to v12.4.1 ([#151](https://github.com/jamestelfer/dollop/issues/151)) ([b51dac7](https://github.com/jamestelfer/dollop/commit/b51dac7fa1887693258a3805668a97ac7ed6a1e4))
+* **deps:** update go dependencies ([#150](https://github.com/jamestelfer/dollop/issues/150)) ([605a0ee](https://github.com/jamestelfer/dollop/commit/605a0eeb05a74f919b149be812af1ce02d34db57))
+* **deps:** update jamestelfer/.github digest to 7c3f7a3 ([#156](https://github.com/jamestelfer/dollop/issues/156)) ([75c3d49](https://github.com/jamestelfer/dollop/commit/75c3d495c7839731131d27e298be0f45e7283b75))
+* **deps:** update jdx/mise-action action to v5.5.0 ([#152](https://github.com/jamestelfer/dollop/issues/152)) ([4cc58ae](https://github.com/jamestelfer/dollop/commit/4cc58ae942c0cca2c9c67ebc14701479c0c27c0b))
+
 ## [1.22.2](https://github.com/jamestelfer/dollop/compare/v1.22.1...v1.22.2) (2026-12-04)
 
 
