@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/aws/aws-sdk-go-v2 v1.49.0
-	github.com/aws/aws-sdk-go-v2/credentials v1.21.7
+	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
 	github.com/d2lang/d2 v0.10.1
 	github.com/dustinkirkland/golang-petname v0.0.0-20261016130456-fdd95a3d0543
