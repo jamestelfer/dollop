@@ -12,15 +12,12 @@ import (
 
 	"github.com/d2lang/d2/d2compiler"
 	"github.com/d2lang/d2/d2graph"
-	"github.com/d2lang/d2/d2layouts"
 	"github.com/d2lang/d2/d2layouts/d2dagrelayout"
 	"github.com/d2lang/d2/d2layouts/d2elklayout"
 	"github.com/d2lang/d2/d2layouts/d2talalayout"
 	"github.com/d2lang/d2/d2lib"
 	"github.com/d2lang/d2/d2renderers/d2svg"
 	"github.com/d2lang/d2/d2themes/d2themescatalog"
-	"github.com/d2lang/d2/lib/log"
-	"github.com/d2lang/d2/lib/textmeasure"
 )
 
 const defaultEngine = "tala"
@@ -48,29 +45,26 @@ func Render(ctx context.Context, src []byte) (Diagram, error) {
 		return Diagram{}, err
 	}
 
-	ruler, err := textmeasure.NewRuler()
-	if err != nil {
-		return Diagram{}, fmt.Errorf("create text ruler: %w", err)
-	}
-
 	compileOpts := &d2lib.CompileOptions{
-		Ruler:          ruler,
 		Layout:         &engine,
 		LayoutResolver: resolveLayout,
-		RouterResolver: resolveRouter,
+		ThemeID:        &d2themescatalog.NeutralDefault.ID,
+		DarkThemeID:    &d2themescatalog.DarkMauve.ID,
+		Pad:            &pad,
 	}
-	renderOpts := &d2svg.RenderOpts{
-		ThemeID:     &d2themescatalog.NeutralDefault.ID,
-		DarkThemeID: &d2themescatalog.DarkMauve.ID,
-		Pad:         &pad,
+	if engine == "tala" {
+		// TALA routes its own edges; other engines use d2lib's default router.
+		compileOpts.RouterResolver = func(string) (d2graph.RouteEdges, error) {
+			return d2talalayout.RouteEdges, nil
+		}
 	}
 
-	diagram, _, err := d2lib.Compile(log.WithDefault(ctx), input, compileOpts, renderOpts)
+	diagram, _, err := d2lib.Compile(ctx, input, compileOpts)
 	if err != nil {
 		return Diagram{}, err
 	}
 
-	svg, err := d2svg.Render(diagram, renderOpts)
+	svg, err := d2svg.RenderContext(ctx, diagram, nil)
 	if err != nil {
 		return Diagram{}, fmt.Errorf("render svg: %w", err)
 	}
@@ -115,12 +109,4 @@ func resolveLayout(engine string) (d2graph.LayoutGraph, error) {
 	default:
 		return nil, fmt.Errorf("unsupported layout engine %q", engine)
 	}
-}
-
-// TALA routes its own edges; the other engines use d2's default router.
-func resolveRouter(engine string) (d2graph.RouteEdges, error) {
-	if engine == "tala" {
-		return d2talalayout.RouteEdges, nil
-	}
-	return d2layouts.DefaultRouter, nil
 }
