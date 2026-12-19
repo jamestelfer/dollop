@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.22.4](https://github.com/jamestelfer/dollop/compare/v1.22.3...v1.22.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update go dependencies ([#160](https://github.com/jamestelfer/dollop/issues/160)) ([cdca8d1](https://github.com/jamestelfer/dollop/commit/cdca8d179f8f2ba625e70b238d2b2c5452efcc3a))
+* **deps:** update jdx/mise-action action to v5.6.0 ([#158](https://github.com/jamestelfer/dollop/issues/158)) ([8f0e97d](https://github.com/jamestelfer/dollop/commit/8f0e97d4886ca5261f70a405c801758617e35e98))
+* **deps:** update mise packages ([#161](https://github.com/jamestelfer/dollop/issues/161)) ([360275c](https://github.com/jamestelfer/dollop/commit/360275c24523455e873265cf7e071bf524845b61))
+* **deps:** update module github.com/aws/aws-sdk-go-v2/credentials to v1.21.8 ([#157](https://github.com/jamestelfer/dollop/issues/157)) ([ecd267a](https://github.com/jamestelfer/dollop/commit/ecd267aba28d001d12e868933379aa2573cc3c70))
+
 ## [1.22.3](https://github.com/jamestelfer/dollop/compare/v1.22.2...v1.22.3) (2026-12-12)
 
 
